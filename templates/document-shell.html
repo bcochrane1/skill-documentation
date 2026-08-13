@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{PURPOSE}}">
+  <title>{{TITLE}}</title>
+  <style>
+    /* Implementation values mirror branding/BRAND.md. BRAND.md remains canonical. */
+    :root{
+      --ks-navy:#043056;--ks-cyan:#68D5F8;--ks-blue:#0B70B9;
+      --ks-orange:#DD6443;--ks-smoke:#EFEFEF;--ks-charcoal:#343335;--ks-white:#FFFFFF;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ks-white);color:var(--ks-charcoal);font-family:"Source Sans Pro",Arial,sans-serif;line-height:1.55}
+    h1,h2,h3,h4{margin:0;color:var(--ks-navy);font-family:Inter,Arial,sans-serif;line-height:1.15}
+    p{margin:0}a{color:var(--ks-blue)}
+    :focus-visible{outline:3px solid var(--ks-cyan);outline-offset:3px}
+    .ks-progress{position:fixed;inset:0 auto auto 0;z-index:100;width:0;height:3px;background:linear-gradient(90deg,var(--ks-navy),var(--ks-blue),var(--ks-cyan))}
+    .ks-wrap{width:min(100% - 40px,1180px);margin:0 auto}
+    .ks-topo{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .ks-topo--navy{color:var(--ks-cyan);opacity:.16}
+    .ks-topo--light{color:var(--ks-navy);opacity:.08}
+    .ks-hero{position:relative;display:flex;min-height:620px;align-items:center;overflow:hidden;background:var(--ks-navy);color:var(--ks-white)}
+    .ks-hero__content{position:relative;z-index:2;padding:112px 0}
+    .ks-hero h1{max-width:820px;color:var(--ks-white);font-size:clamp(48px,7vw,88px);letter-spacing:-.035em}
+    .ks-hero p{max-width:680px;margin-top:24px;color:rgba(255,255,255,.82);font-size:clamp(18px,2.1vw,24px)}
+    .ks-pill{display:inline-block;margin-bottom:24px;padding:7px 16px;border-radius:999px;background:var(--ks-orange);font:700 12px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+    .ks-facets{position:absolute;top:-10%;right:-5%;width:48%;height:120%;opacity:.95}
+    .ks-facets i{position:absolute;inset:0;background:var(--ks-cyan);clip-path:polygon(35% 0,100% 25%,65% 100%,0 70%)}
+    .ks-facets i:nth-child(2){transform:translate(-18%,16%) scale(.82);background:var(--ks-blue)}
+    .ks-facets i:nth-child(3){transform:translate(-34%,34%) scale(.62);background:#0a4a7a}
+    .ks-section{position:relative;overflow:hidden;padding:88px 0}
+    .ks-section--alt{background:var(--ks-smoke)}
+    .ks-section__content{position:relative;z-index:1}
+    .ks-section-heading{max-width:760px;margin-bottom:38px}
+    .ks-section-heading h2{font-size:clamp(34px,4vw,52px);letter-spacing:-.025em}
+    .ks-section-heading>p{max-width:700px;margin-top:14px;font-size:18px}
+    .ks-eyebrow{margin-bottom:12px;color:var(--ks-blue);font:700 12px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+    .ks-card-grid,.ks-number-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .ks-card{padding:26px;border:1px solid #dfe3e6;border-top:4px solid var(--ks-blue);border-radius:8px;background:var(--ks-white);box-shadow:0 10px 26px -22px rgba(4,48,86,.4)}
+    .ks-card h3{margin-bottom:8px;font-size:18px}
+    .ks-number-item{padding:26px;border:1px solid var(--ks-smoke);background:var(--ks-white)}
+    .ks-number{color:var(--ks-blue);font:800 36px Inter,Arial,sans-serif}
+    .ks-number-rule{width:34px;height:3px;margin:8px 0 18px;background:var(--ks-smoke)}
+    .ks-closing{position:relative;overflow:hidden;padding:70px 0;background:var(--ks-navy);color:var(--ks-white)}
+    .ks-closing__content{position:relative;z-index:1;display:flex;align-items:center;gap:30px}
+    .ks-closing__brand{display:flex;align-items:center;gap:10px;font:800 24px Inter,Arial,sans-serif}
+    .ks-closing__brand img{width:42px;height:auto}
+    .ks-closing__divider{width:1px;height:72px;background:rgba(255,255,255,.25)}
+    .ks-closing h2,.ks-closing a{color:var(--ks-white)}
+    .ks-legal{padding:16px 20px;background:var(--ks-navy);color:rgba(255,255,255,.7);font-size:12px;text-align:center}
+    @media(max-width:860px){.ks-card-grid,.ks-number-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ks-facets{width:70%;opacity:.42}}
+    @media(max-width:619px){
+      .ks-wrap{width:min(100% - 32px,1180px)}
+      .ks-hero{min-height:540px}.ks-hero__content{padding:80px 0}.ks-hero h1{font-size:44px}
+      .ks-section{padding:62px 0}.ks-card-grid,.ks-number-grid{grid-template-columns:1fr}
+      .ks-closing__content{flex-direction:column;align-items:flex-start}.ks-closing__divider{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{.ks-progress{display:none}.ks-hero,.ks-closing{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <div class="ks-progress" id="ks-progress" aria-hidden="true"></div>
+  <svg width="0" height="0" aria-hidden="true">
+    <defs>
+      <pattern id="ks-topo-pattern" width="240" height="180" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M-10 70 Q45 8 112 54 T250 42"/>
+          <path d="M-20 116 Q36 58 105 98 T260 86"/>
+          <path d="M22 154 Q74 105 142 140 T250 132"/>
+        </g>
+      </pattern>
+    </defs>
+  </svg>
+
+  <header class="ks-hero">
+    <div class="ks-topo ks-topo--navy" aria-hidden="true">
+      <svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#ks-topo-pattern)"/></svg>
+    </div>
+    <div class="ks-facets" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="ks-wrap ks-hero__content">
+      <div class="ks-pill">{{EYEBROW}}</div>
+      <h1>{{TITLE}}</h1>
+      <p>{{LEDE}}</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Compose approved sections here. Alternate clean white and textured
+         smoke sections. Use templates/adr-explorer.html for ADR content. -->
+  </main>
+
+  <footer class="ks-closing">
+    <div class="ks-topo ks-topo--navy" aria-hidden="true">
+      <svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#ks-topo-pattern)"/></svg>
+    </div>
+    <div class="ks-wrap ks-closing__content">
+      <div class="ks-closing__brand">
+        <img src="{{ICON_DATA_URI_OR_RELATIVE_PATH}}" alt="Kicksaw">
+      </div>
+      <div class="ks-closing__divider"></div>
+      <div><h2>{{CLOSING_TITLE}}</h2><p>{{CONTACT_OR_SOURCE_NOTE}}</p></div>
+    </div>
+  </footer>
+  <div class="ks-legal">Copyright © {{YEAR}} Kicksaw · {{CONFIDENTIALITY}} · Sources: {{SOURCES}}</div>
+
+  <script>
+    (() => {
+      const progress = document.getElementById("ks-progress");
+      const update = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        progress.style.width = (max > 0 ? scrollY / max * 100 : 100) + "%";
+      };
+      addEventListener("scroll", update, {passive:true});
+      update();
+    })();
+  </script>
+</body>
+</html>

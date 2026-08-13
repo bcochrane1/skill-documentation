@@ -1,0 +1,36 @@
+{
+  "name": "kicksaw-asset-composer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compose vetted Kicksaw documentation assets into HTML, SVG, and editable PPTX artifacts.",
+  "bin": {
+    "kicksaw-compose": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "compose": "tsx src/cli.ts",
+    "schema": "tsx src/schema/export-schema.ts",
+    "validate": "tsx src/validate/cli.ts",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "acceptance": "npm run schema && npm run build && npm test && npm run compose -- ../../fixtures/acceptance.yaml --out ../../artifacts/acceptance && npm run validate -- ../../artifacts/acceptance && npm run test:browser"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pptxgenjs": "^4.0.1",
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}

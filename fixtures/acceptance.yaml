@@ -1,0 +1,263 @@
+version: "1.0"
+artifact:
+  id: kicksaw-composer-acceptance
+  title: A governed documentation system
+  subtitle: Acceptance fixture
+  purpose: Demonstrate the approved Kicksaw asset families with neutral sample content.
+  audience: Internal reviewers
+  confidentiality: internal
+  author: Kicksaw
+  date: "2026-08-12"
+  copyrightYear: 2026
+sources:
+  - id: fixture
+    label: Neutral acceptance fixture; not shipped client work
+    path: fixtures/acceptance.yaml
+outputs:
+  - html
+  - svg
+  - pptx
+sections:
+  - id: opening
+    type: hero
+    pattern: faceted-hero
+    eyebrow: Acceptance fixture
+    title: A governed documentation system
+    lede: Approved assets compose into consistent documents, diagrams, and editable decks.
+
+  - id: intent
+    type: prose
+    pattern: alternating-section
+    title: One system, several documentation needs
+    eyebrow: Purpose
+    alternate: false
+    body:
+      - This neutral fixture verifies composition behavior and brand fidelity. It is generated test content, not a shipped Kicksaw deliverable.
+      - The same source structure supports long-form HTML, standalone SVG diagrams, and editable presentation output.
+
+  - id: outcomes
+    type: collection
+    pattern: bold-number-grid
+    title: What consistency requires
+    eyebrow: Outcomes
+    alternate: true
+    items:
+      - title: Vetted patterns
+        description: Agents select approved structures instead of inventing each artifact.
+      - title: Shared semantics
+        description: Diagram relationships remain consistent across output formats.
+      - title: Visible evidence
+        description: Build traces record sources, pattern IDs, outputs, and checks.
+
+  - id: capabilities
+    type: collection
+    pattern: accent-card-grid
+    title: Reusable asset families
+    eyebrow: Composition
+    alternate: false
+    items:
+      - title: Documents
+        description: Long-form pages use approved section rhythm and card systems.
+        accent: navy
+      - title: Diagrams
+        description: Technical and delivery views share Kicksaw nodes and connectors.
+        accent: orange
+      - title: Decks
+        description: Editable slides preserve the official 16:9 visual language.
+        accent: cyan
+
+  - id: foundation
+    type: foundation
+    pattern: navy-foundation-band
+    title: Shared quality foundation
+    introduction: Every artifact uses the same brand authority, pattern catalog, and review expectations.
+    trustStatement: Sources and approved patterns are recorded before delivery.
+    items:
+      - title: Brand
+        description: Canonical tokens and signature visual patterns.
+      - title: Sources
+        description: Vetted evidence and immutable shipped references.
+      - title: Patterns
+        description: Agent-selectable documentation and diagram assets.
+      - title: Quality
+        description: Responsive, accessible, and provenance-aware checks.
+
+  - id: technical-architecture
+    type: diagram
+    pattern: layered-architecture
+    title: Layered documentation architecture
+    introduction: Agent requests flow through a governed foundation into consistent outputs.
+    alternate: true
+    diagram:
+      id: technical-architecture
+      family: layered-architecture
+      title: Layered documentation architecture
+      subtitle: Request, foundation, and output layers remain explicit.
+      orientation: top-to-bottom
+      groups:
+        - id: request
+          label: Request
+          kind: layer
+          order: 0
+        - id: foundation-layer
+          label: Governed foundation
+          kind: layer
+          order: 1
+        - id: output-layer
+          label: Outputs
+          kind: layer
+          order: 2
+      nodes:
+        - id: human
+          label: Human request
+          description: Purpose, audience, and sources
+          kind: external
+          layer: request
+          order: 0
+        - id: agent
+          label: Agent skill
+          description: Selects approved assets
+          kind: primary
+          layer: foundation-layer
+          order: 0
+        - id: brand
+          label: Brand reference
+          description: Canonical visual rules
+          kind: foundation
+          layer: foundation-layer
+          order: 1
+        - id: catalog
+          label: Pattern catalog
+          description: Vetted compositions
+          kind: foundation
+          layer: foundation-layer
+          order: 2
+        - id: html
+          label: HTML
+          description: Self-contained document
+          kind: output
+          layer: output-layer
+          order: 0
+        - id: svg
+          label: SVG
+          description: Standalone diagram
+          kind: output
+          layer: output-layer
+          order: 1
+        - id: pptx
+          label: PPTX
+          description: Editable Google Slides import
+          kind: output
+          layer: output-layer
+          order: 2
+      edges:
+        - from: human
+          to: agent
+          label: brief
+        - from: brand
+          to: agent
+          label: constrains
+          kind: control
+        - from: catalog
+          to: agent
+          label: supplies
+        - from: agent
+          to: html
+        - from: agent
+          to: svg
+        - from: agent
+          to: pptx
+        - from: html
+          to: catalog
+          label: reviewed reuse
+          kind: feedback
+          dashed: true
+
+  - id: delivery-flow
+    type: diagram
+    pattern: review-gate-flow
+    title: Governed artifact delivery
+    introduction: Review is a required state transition, not optional polish.
+    alternate: false
+    diagram:
+      id: delivery-flow
+      family: review-gate
+      title: Governed artifact delivery
+      subtitle: Only reviewed work reaches delivery.
+      orientation: left-to-right
+      nodes:
+        - id: source
+          label: Source material
+          description: Verified inputs
+          kind: external
+          order: 0
+        - id: compose
+          label: Compose
+          description: Approved patterns
+          kind: primary
+          order: 1
+        - id: review
+          label: Human review
+          description: Content and visual gate
+          kind: review
+          order: 2
+        - id: deliver
+          label: Delivery
+          description: Approved artifact
+          kind: output
+          order: 3
+      edges:
+        - from: source
+          to: compose
+          label: grounded content
+        - from: compose
+          to: review
+          label: candidate
+        - from: review
+          to: deliver
+          label: approved
+        - from: review
+          to: compose
+          label: smallest repair
+          kind: feedback
+          dashed: true
+      annotations:
+        - label: Required gate
+          nodeId: review
+          tone: attention
+
+  - id: decisions
+    type: adr-explorer
+    pattern: adr-explorer
+    title: Architecture decisions
+    introduction: Select a decision to inspect its complete sourced record.
+    decisions:
+      - id: adr-approved-patterns
+        title: "ADR-001: Use approved patterns"
+        status: accepted
+        date: "2026-08-12"
+        summary: Generated fixtures select from the repository catalog.
+        context:
+          - Unconstrained generation creates visual drift.
+        decision:
+          - Agents select source-backed patterns from the repository catalog.
+        consequences:
+          - New patterns require explicit review before reuse.
+        source: fixtures/acceptance.yaml
+      - id: adr-portable-core
+        title: "ADR-002: Keep the core portable"
+        status: accepted
+        date: "2026-08-12"
+        summary: Agent instructions and HTML/SVG templates require no runtime.
+        context:
+          - Agents may run without project package managers.
+        decision:
+          - The core workflow uses readable instructions and text templates with no required runtime.
+        consequences:
+          - Editable PPTX and executable browser checks remain optional enhancements.
+        source: fixtures/acceptance.yaml
+
+  - id: close
+    type: closing
+    pattern: navy-closing
+    title: Thank you.

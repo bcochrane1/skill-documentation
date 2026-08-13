@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ADR explorer acceptance fixture</title>
+  <style>
+    :root{--ks-navy:#043056;--ks-cyan:#68D5F8;--ks-blue:#0B70B9;--ks-orange:#DD6443;--ks-smoke:#EFEFEF;--ks-charcoal:#343335;--ks-white:#FFFFFF}
+    *{box-sizing:border-box}body{margin:0;color:var(--ks-charcoal);font-family:"Source Sans Pro",Arial,sans-serif;line-height:1.5}
+    h1,h2,h3,h4{margin:0;color:var(--ks-navy);font-family:Inter,Arial,sans-serif}.wrap{width:min(100% - 40px,1140px);margin:auto}
+    header{padding:72px 0;background:var(--ks-navy);color:#fff}header h1{color:#fff;font-size:52px}header p{max-width:680px;margin-top:14px;color:rgba(255,255,255,.78);font-size:18px}
+    main{padding:72px 0;background:var(--ks-smoke)}.eyebrow{margin-bottom:10px;color:var(--ks-blue);font:700 12px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:32px}
+    .card{display:block;padding:24px;border:1px solid #dfe3e6;border-top:4px solid var(--ks-blue);border-radius:8px;background:#fff;box-shadow:0 10px 26px -22px rgba(4,48,86,.4);color:inherit;text-decoration:none}
+    .card:focus-visible,.close:focus-visible{outline:3px solid var(--ks-cyan);outline-offset:3px}.card h3{margin:14px 0 8px}.status{border-radius:999px;padding:5px 9px;background:var(--ks-navy);color:#fff;font:700 10px Inter,Arial,sans-serif;text-transform:uppercase}.date{margin-left:8px;font-size:11px}.read{display:block;margin-top:18px;color:var(--ks-blue);font-weight:700}
+    .sources{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.source h3{margin:16px 0 24px;font-size:28px}.source h4{margin:24px 0 8px;color:var(--ks-blue)}
+    dialog{position:fixed;inset:0 0 0 auto;width:min(720px,88vw);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;box-shadow:-24px 0 60px rgba(4,48,86,.24)}
+    dialog::backdrop{background:rgba(4,48,86,.58)}.bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:1px solid var(--ks-smoke);background:#fff}.close{width:42px;height:42px;border:0;border-radius:50%;background:var(--ks-navy);color:#fff;font-size:28px}.content{padding:8px 28px 56px}.content .source{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+    body.drawer-open{overflow:hidden}footer{padding:16px;background:var(--ks-navy);color:rgba(255,255,255,.72);font-size:12px;text-align:center}
+    @media(max-width:619px){.grid{grid-template-columns:1fr}dialog{inset:0;width:100vw}header h1{font-size:40px}}
+    @media print{.grid,dialog{display:none!important}.sources{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.source{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><h1>Architecture decisions</h1><p>Neutral acceptance content demonstrating the approved ADR explorer interaction. This is not shipped client work.</p></div></header>
+  <main><div class="wrap">
+    <div class="eyebrow">Decision record</div><h2>Select a decision to read its full record</h2>
+    <div class="grid">
+      <a class="card" href="#adr-001" data-adr="adr-001"><span class="status">Accepted</span><span class="date">2026-08-12</span><h3>ADR-001: Use approved patterns</h3><p>Generated fixtures select from the repository catalog.</p><span class="read">Read full decision →</span></a>
+      <a class="card" href="#adr-002" data-adr="adr-002"><span class="status">Accepted</span><span class="date">2026-08-12</span><h3>ADR-002: Keep the core portable</h3><p>Agent instructions and HTML/SVG templates require no runtime.</p><span class="read">Read full decision →</span></a>
+    </div>
+    <div class="sources">
+      <article class="source" id="adr-001"><span class="status">Accepted</span><h3>ADR-001: Use approved patterns</h3><h4>Context</h4><p>Unconstrained generation creates visual drift.</p><h4>Decision</h4><p>Agents select source-backed patterns from the repository catalog.</p><h4>Consequences</h4><p>New patterns require explicit review before reuse.</p></article>
+      <article class="source" id="adr-002"><span class="status">Accepted</span><h3>ADR-002: Keep the core portable</h3><h4>Context</h4><p>Agents may run without project package managers.</p><h4>Decision</h4><p>The core workflow uses readable instructions and text templates with no required runtime.</p><h4>Consequences</h4><p>Editable PPTX and executable browser checks remain optional enhancements.</p></article>
+    </div>
+  </div></main>
+  <dialog id="drawer" aria-modal="true"><div class="bar"><span class="eyebrow">Architecture decision record</span><button class="close" aria-label="Close architecture decision">×</button></div><div class="content"></div></dialog>
+  <footer>Copyright © 2026 Kicksaw · Internal · Neutral acceptance fixture</footer>
+  <script>
+    (()=>{const d=document.querySelector("#drawer"),c=d.querySelector(".content"),x=d.querySelector(".close");let t=null;
+      document.querySelectorAll("[data-adr]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const s=document.getElementById(a.dataset.adr);if(!s)return;t=a;c.replaceChildren(s.cloneNode(true));const h=c.querySelector("h3");h.id="drawer-title";d.setAttribute("aria-labelledby",h.id);d.showModal();document.body.classList.add("drawer-open");x.focus()}));
+      x.addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>{document.body.classList.remove("drawer-open");c.replaceChildren();t?.focus()});
+    })();
+  </script>
+</body>
+</html>

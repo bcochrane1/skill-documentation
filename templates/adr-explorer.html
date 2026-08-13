@@ -1,0 +1,139 @@
+<!-- Approved pattern: adr-explorer
+     Replace bracketed content and duplicate cards/articles as needed.
+     Keep IDs synchronized. This partial expects the canonical Kicksaw variables
+     from templates/document-shell.html. -->
+
+<section class="ks-section ks-section--alt adr-explorer" id="architecture-decisions">
+  <div class="ks-topo ks-topo--light" aria-hidden="true">
+    <svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#ks-topo-pattern)"/></svg>
+  </div>
+  <div class="ks-wrap ks-section__content">
+    <div class="ks-section-heading">
+      <div class="ks-eyebrow">Architecture decisions</div>
+      <h2>[Decision record title]</h2>
+      <p>[Explain what these decisions govern and why a reader should inspect them.]</p>
+    </div>
+
+    <div class="adr-grid">
+      <a class="adr-card" href="#adr-001-content" data-adr-id="adr-001-content">
+        <span class="adr-status">Accepted</span>
+        <span class="adr-date">YYYY-MM-DD</span>
+        <h3>[ADR-001: Decision title]</h3>
+        <p>[One-sentence decision summary.]</p>
+        <span class="adr-open-label">Read full decision <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+
+    <!-- Keep complete ADRs in the document. JavaScript clones the selected
+         article into the drawer; print and no-JS modes expose these originals. -->
+    <div class="adr-source-list">
+      <article class="adr-source" id="adr-001-content">
+        <header>
+          <span class="adr-status">Accepted</span>
+          <span class="adr-date">YYYY-MM-DD</span>
+          <h3>[ADR-001: Decision title]</h3>
+        </header>
+        <h4>Context</h4>
+        <p>[Actual ADR context.]</p>
+        <h4>Decision</h4>
+        <p>[Actual decision.]</p>
+        <h4>Consequences</h4>
+        <p>[Actual positive, negative, and follow-up consequences.]</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<dialog class="adr-drawer" id="adr-drawer" aria-labelledby="adr-drawer-title">
+  <div class="adr-drawer__bar">
+    <span class="ks-eyebrow">Architecture decision record</span>
+    <button class="adr-drawer__close" type="button" aria-label="Close architecture decision">×</button>
+  </div>
+  <div class="adr-drawer__content" id="adr-drawer-content"></div>
+</dialog>
+
+<style>
+  .adr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .adr-card{display:block;padding:24px;border:1px solid #dfe3e6;border-top:4px solid var(--ks-blue);border-radius:8px;background:var(--ks-white);box-shadow:0 10px 26px -22px rgba(4,48,86,.4);color:var(--ks-charcoal);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+  .adr-card:hover,.adr-card:focus-visible{transform:translateY(-3px);box-shadow:0 16px 30px -22px rgba(4,48,86,.55)}
+  .adr-card:focus-visible{outline:3px solid var(--ks-cyan);outline-offset:3px}
+  .adr-card h3{margin:14px 0 8px;font:700 18px/1.2 Inter,Arial,sans-serif;color:var(--ks-navy)}
+  .adr-status,.adr-date{display:inline-block;font:700 10px/1 Inter,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+  .adr-status{border-radius:999px;background:var(--ks-navy);padding:5px 9px;color:var(--ks-white)}
+  .adr-date{margin-left:8px;color:var(--ks-charcoal);opacity:.66}
+  .adr-open-label{display:block;margin-top:18px;font:700 12px Inter,Arial,sans-serif;color:var(--ks-blue)}
+  .adr-source-list{margin-top:40px}
+  .js .adr-source-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .adr-source{max-width:760px;padding:28px;border:1px solid #dfe3e6;border-radius:8px;background:var(--ks-white)}
+  .adr-source+.adr-source{margin-top:18px}
+  .adr-source h3{margin:16px 0 24px;font:700 28px/1.15 Inter,Arial,sans-serif;color:var(--ks-navy)}
+  .adr-source h4{margin:24px 0 8px;font:700 15px Inter,Arial,sans-serif;color:var(--ks-blue)}
+  .adr-drawer{position:fixed;inset:0 0 0 auto;width:min(720px,88vw);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--ks-white);box-shadow:-24px 0 60px rgba(4,48,86,.24);transform:translateX(100%);transition:transform .22s ease}
+  .adr-drawer[open]{transform:translateX(0)}
+  .adr-drawer::backdrop{background:rgba(4,48,86,.58)}
+  .adr-drawer__bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:1px solid var(--ks-smoke);background:var(--ks-white)}
+  .adr-drawer__bar .ks-eyebrow{margin:0}
+  .adr-drawer__close{width:42px;height:42px;border:0;border-radius:50%;background:var(--ks-navy);color:var(--ks-white);font:400 28px/1 Arial,sans-serif;cursor:pointer}
+  .adr-drawer__close:focus-visible{outline:3px solid var(--ks-cyan);outline-offset:3px}
+  .adr-drawer__content{padding:8px 28px 56px}
+  .adr-drawer__content .adr-source{max-width:none;padding:0;border:0}
+  body.adr-drawer-open{overflow:hidden}
+  @media(max-width:860px){.adr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:619px){
+    .adr-grid{grid-template-columns:1fr}
+    .adr-drawer{inset:0;width:100vw}
+    .adr-drawer__bar,.adr-drawer__content{padding-left:20px;padding-right:20px}
+  }
+  @media(prefers-reduced-motion:reduce){.adr-card,.adr-drawer{transition:none}}
+  @media print{
+    .adr-grid,.adr-drawer{display:none!important}
+    .js .adr-source-list{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+    .adr-source{break-inside:avoid}
+  }
+</style>
+
+<script>
+  (() => {
+    document.documentElement.classList.add("js");
+    const drawer = document.getElementById("adr-drawer");
+    const content = document.getElementById("adr-drawer-content");
+    const close = drawer.querySelector(".adr-drawer__close");
+    let trigger = null;
+
+    function openAdr(link) {
+      const source = document.getElementById(link.dataset.adrId);
+      if (!source) return;
+      trigger = link;
+      content.replaceChildren(source.cloneNode(true));
+      const heading = content.querySelector("h3");
+      if (heading) {
+        heading.id = "adr-drawer-title";
+        drawer.setAttribute("aria-labelledby", heading.id);
+      }
+      drawer.showModal();
+      document.body.classList.add("adr-drawer-open");
+      close.focus();
+    }
+
+    function closeAdr() {
+      drawer.close();
+    }
+
+    document.querySelectorAll(".adr-card[data-adr-id]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        openAdr(link);
+      });
+    });
+
+    close.addEventListener("click", closeAdr);
+    drawer.addEventListener("click", (event) => {
+      if (event.target === drawer) closeAdr();
+    });
+    drawer.addEventListener("close", () => {
+      document.body.classList.remove("adr-drawer-open");
+      content.replaceChildren();
+      if (trigger) trigger.focus();
+    });
+  })();
+</script>

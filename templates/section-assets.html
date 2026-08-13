@@ -1,0 +1,143 @@
+<!-- Reusable section assets for templates/document-shell.html.
+     Copy only the needed <template> contents into the document.
+     Replace bracketed content; do not invent facts. -->
+
+<template id="asset-prose-white">
+  <section class="ks-section">
+    <div class="ks-wrap ks-section__content">
+      <div class="ks-section-heading">
+        <div class="ks-eyebrow">[Short label]</div>
+        <h2>[Section title]</h2>
+        <p>[One-sentence section framing.]</p>
+      </div>
+      <div class="ks-prose">
+        <p>[Sourced section content.]</p>
+      </div>
+    </div>
+  </section>
+</template>
+
+<template id="asset-prose-smoke">
+  <section class="ks-section ks-section--alt">
+    <div class="ks-topo ks-topo--light" aria-hidden="true">
+      <svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#ks-topo-pattern)"/></svg>
+    </div>
+    <div class="ks-wrap ks-section__content">
+      <div class="ks-section-heading">
+        <div class="ks-eyebrow">[Short label]</div>
+        <h2>[Section title]</h2>
+        <p>[One-sentence section framing.]</p>
+      </div>
+      <div class="ks-prose"><p>[Sourced section content.]</p></div>
+    </div>
+  </section>
+</template>
+
+<template id="asset-bold-number-grid">
+  <section class="ks-section">
+    <div class="ks-wrap ks-section__content">
+      <div class="ks-section-heading">
+        <div class="ks-eyebrow">[Short label]</div>
+        <h2>[Outcome or sequence title]</h2>
+      </div>
+      <div class="ks-number-grid">
+        <article class="ks-number-item">
+          <div class="ks-number">01</div>
+          <div class="ks-number-rule"></div>
+          <h3>[Item title]</h3>
+          <p>[Concise sourced explanation.]</p>
+        </article>
+        <article class="ks-number-item">
+          <div class="ks-number">02</div>
+          <div class="ks-number-rule"></div>
+          <h3>[Item title]</h3>
+          <p>[Concise sourced explanation.]</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</template>
+
+<template id="asset-accent-card-grid">
+  <section class="ks-section ks-section--alt">
+    <div class="ks-topo ks-topo--light" aria-hidden="true">
+      <svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#ks-topo-pattern)"/></svg>
+    </div>
+    <div class="ks-wrap ks-section__content">
+      <div class="ks-section-heading">
+        <div class="ks-eyebrow">[Short label]</div>
+        <h2>[Collection title]</h2>
+      </div>
+      <div class="ks-card-grid">
+        <article class="ks-card">
+          <h3>[Card title]</h3>
+          <p>[Concise sourced explanation.]</p>
+        </article>
+        <article class="ks-card" style="border-top-color:var(--ks-orange)">
+          <h3>[Card title]</h3>
+          <p>[Concise sourced explanation.]</p>
+        </article>
+        <article class="ks-card" style="border-top-color:var(--ks-cyan)">
+          <h3>[Card title]</h3>
+          <p>[Concise sourced explanation.]</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</template>
+
+<template id="asset-foundation-band">
+  <section class="ks-section">
+    <div class="ks-wrap">
+      <div class="ks-foundation">
+        <div class="ks-topo ks-topo--navy" aria-hidden="true">
+          <svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#ks-topo-pattern)"/></svg>
+        </div>
+        <div class="ks-foundation__content">
+          <div class="ks-pill">Shared foundation</div>
+          <h2>[Foundation title]</h2>
+          <div class="ks-foundation-grid">
+            <article><h3>[Capability]</h3><p>[Description]</p></article>
+            <article><h3>[Capability]</h3><p>[Description]</p></article>
+          </div>
+          <div class="ks-trust-strip"><strong>Governed by design</strong> [Actual control statement]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<template id="asset-diagram-frame">
+  <section class="ks-section ks-section--alt">
+    <div class="ks-topo ks-topo--light" aria-hidden="true">
+      <svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#ks-topo-pattern)"/></svg>
+    </div>
+    <div class="ks-wrap ks-section__content">
+      <div class="ks-section-heading">
+        <div class="ks-eyebrow">Architecture</div>
+        <h2>[Diagram title]</h2>
+        <p>[What relationship the diagram explains.]</p>
+      </div>
+      <figure class="ks-diagram-frame">
+        <!-- Insert an adapted copy of templates/diagram-shell.svg. -->
+        <figcaption>[Interpretive caption and source.]</figcaption>
+      </figure>
+    </div>
+  </section>
+</template>
+
+<style>
+  .ks-prose{max-width:780px;font-size:18px}.ks-prose p+p{margin-top:18px}
+  .ks-foundation{position:relative;overflow:hidden;padding:48px;border-radius:8px;background:linear-gradient(120deg,var(--ks-navy),#0a4a7a);color:var(--ks-white)}
+  .ks-foundation__content{position:relative;z-index:1}.ks-foundation h2,.ks-foundation h3{color:var(--ks-white)}
+  .ks-foundation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+  .ks-foundation-grid article{padding:20px;border:1px solid rgba(255,255,255,.17);border-radius:8px;background:rgba(255,255,255,.08)}
+  .ks-foundation-grid p{margin-top:8px;color:rgba(255,255,255,.74)}
+  .ks-trust-strip{margin-top:20px;padding:14px 18px;border:1px dashed rgba(255,255,255,.3);border-radius:8px}
+  .ks-trust-strip strong{margin-right:12px;color:var(--ks-cyan)}
+  .ks-diagram-frame{margin:0;padding:24px;border:1px solid #dfe3e6;border-radius:8px;background:var(--ks-white);box-shadow:0 12px 30px -24px rgba(4,48,86,.4)}
+  .ks-diagram-frame>svg{display:block;width:100%;height:auto}
+  .ks-diagram-frame figcaption{margin-top:14px;padding-top:14px;border-top:1px solid var(--ks-smoke);font-size:13px}
+  @media(max-width:860px){.ks-foundation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:619px){.ks-foundation{padding:30px 22px}.ks-foundation-grid{grid-template-columns:1fr}}
+</style>
